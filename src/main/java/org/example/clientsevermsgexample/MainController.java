@@ -225,6 +225,42 @@ public class MainController implements Initializable {
 
     }
 
+    // ---------------- Chat: User 1 (client) and User 2 (server) ----------------
+
+    /** User 1 is the client: it connects to User 2 on localhost. */
+    @FXML
+    void openUser1(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(NetworkApplication.class.getResource("client-view.fxml"));
+            Parent root = loader.load();
+            ClientView chat = loader.getController();
+            Stage stage = new Stage();
+            stage.setTitle("Chat - User 1 (client)");
+            stage.setScene(new Scene(root));
+            stage.setOnHidden(e -> chat.shutdown());
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Could not open User 1: " + e.getMessage() + "\n");
+        }
+    }
+
+    /** User 2 is the server: it listens on localhost and waits for User 1. */
+    @FXML
+    void openUser2(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(NetworkApplication.class.getResource("server-view.fxml"));
+            Parent root = loader.load();
+            ServerView chat = loader.getController();
+            Stage stage = new Stage();
+            stage.setTitle("Chat - User 2 (server)");
+            stage.setScene(new Scene(root));
+            stage.setOnHidden(e -> chat.shutdown());
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Could not open User 2: " + e.getMessage() + "\n");
+        }
+    }
+
     private void updateTextClient(String message) {
         // Run on the UI thread
         javafx.application.Platform.runLater(() -> lb122.setText(message + "\n"));
